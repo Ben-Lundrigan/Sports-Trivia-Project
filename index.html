@@ -3,7 +3,7 @@
 
     <head>
         <meta charset="UTF-8">
-        <meta name="viewport" content="width-device-width, initial-scale=1.0">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Sports Trivia</title>
     </head>
 
@@ -15,8 +15,36 @@
         </header>
 
         <main>
-            <h2>Welcome to Sports Trivia</h2>
-            <p>Answer 10 questions to test your knowledge</p>
+
+            <section id="start-screen">     
+
+                <h2>Welcome to Sports Trivia</h2>
+                <p>Answer 10 questions to test your knowledge</p>
+                <button id="start-btn">Start Quiz</button>
+
+            </section>
+
+            <section id="quiz-screen" hidden>
+
+                <h2 id="question-number">Question 1 of 10</h2>
+                <p id="question-text"></p>
+
+                <div id="answer-options">
+
+                </div>
+
+                <button id="next-btn">Next Question</button>
+
+            </section>
+
+            <section id="results-screen" hidden>
+
+                <h2>Quiz Complete!</h2>
+                <p id="final-score"></p>
+                <button id="play-again-btn">Play Again</button>
+
+            </section>
+
         </main>
 
         <footer>
