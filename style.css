@@ -1,0 +1,82 @@
+
+/* Main content sections */
+main section {
+    background-color: white;
+    padding: 30px;
+    margin-bottom: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Section headings */
+main h2 {
+    color: #182c4a;
+    margin-top: 0;
+}
+
+/* Welcome screen */
+#start-screen {
+    text-align: center;
+}
+
+/* Quiz screen */
+#quiz-screen {
+    text-align: center;
+}
+
+/* Results screen */
+#results-screen {
+    text-align: center;
+}
+
+/* Keep hidden sections hidden */
+[hidden] {
+    display: none !important;
+}
+
+
+/* Buttons */
+button {
+    background-color: #182c4a;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background-color: #2e507b;
+}
+
+/* Question form */
+#add-question-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Form labels */
+label {
+    font-weight: bold;
+}
+
+/* Form inputs */
+input, select {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+/* Input focus */
+input:focus, select:focus {
+    outline: 2px solid #2e507b;
+    border-color: #2e507b;
+}
+
+/* Form submit button */
+#add-question-form button {
+    margin-top: 10px;
+}
