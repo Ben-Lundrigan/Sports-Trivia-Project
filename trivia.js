@@ -121,6 +121,26 @@ const questions = [
     }
 ];
 
+// Randomly picking 10 out of 15 questions
+let questionsCopy = [...questions];
+let currentPosition = questionsCopy.length - 1;
+
+while (currentPosition > 0) {
+    const randomIndex = Math.floor(Math.random() * (currentPosition + 1));
+
+    const originalQuestion = questionsCopy[currentPosition];
+    const randomQuestion = questionsCopy[randomIndex];
+
+    questionsCopy[currentPosition] = randomQuestion;
+    questionsCopy[randomIndex] = originalQuestion;
+
+    currentPosition -= 1;
+}
+
+// List of 10 random questions
+const quizQuestions = questionsCopy.slice(0, 10);
+
+// Declaring elements
 const startButton = document.getElementById("start-btn");
 
 const startScreen = document.getElementById("start-screen");
@@ -130,14 +150,15 @@ const addQuestionScreen = document.getElementById("add-question-screen");
 const questionText = document.getElementById("question-text");
 const answerOptions = document.getElementById("answer-options");
 
+// Start button click listener
 startButton.addEventListener("click", () => {
     startScreen.hidden = true;
     quizScreen.hidden = false;
     addQuestionScreen.hidden = true;
 
-    questionText.textContent = questions[0].question;
+    questionText.textContent = quizQuestions[0].question;
 
-    questions[0].answers.forEach(answer => {
+    quizQuestions[0].answers.forEach(answer => {
         const answerButton = document.createElement("button");
         answerButton.textContent = answer;
         answerOptions.appendChild(answerButton);
