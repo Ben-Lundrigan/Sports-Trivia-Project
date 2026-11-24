@@ -120,3 +120,26 @@ const questions = [
         category : "Running"
     }
 ];
+
+const startButton = document.getElementById("start-btn");
+
+const startScreen = document.getElementById("start-screen");
+const quizScreen = document.getElementById("quiz-screen");
+const addQuestionScreen = document.getElementById("add-question-screen");
+
+const questionText = document.getElementById("question-text");
+const answerOptions = document.getElementById("answer-options");
+
+startButton.addEventListener("click", () => {
+    startScreen.hidden = true;
+    quizScreen.hidden = false;
+    addQuestionScreen.hidden = true;
+
+    questionText.textContent = questions[0].question;
+
+    questions[0].answers.forEach(answer => {
+        const answerButton = document.createElement("button");
+        answerButton.textContent = answer;
+        answerOptions.appendChild(answerButton);
+    });
+});

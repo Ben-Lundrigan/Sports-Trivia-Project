@@ -81,10 +81,22 @@ input:focus, select:focus {
     margin-top: 10px;
 }
 
+/* Answer options */
+#answer-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    max-width: 450px;
+    margin: 20px auto;
+}
 
+/* Answer buttons */
+#answer-options button {
+    width: 100%;
+    padding: 15px;
+}
 
 /* Responsive Design */
-
 /* Tablets and smaller screens */
 @media (max-width: 768px) {
 
@@ -140,5 +152,11 @@ input:focus, select:focus {
         padding: 15px;
         font-size: 14px;
     }
+}
 
+/* Mobile answer layout */
+@media (max-width: 480px) {
+    #answer-options {
+        grid-template-columns: 1fr;
+    }
 }
