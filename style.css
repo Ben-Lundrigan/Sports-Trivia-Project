@@ -96,6 +96,12 @@ input:focus, select:focus {
     padding: 15px;
 }
 
+/* Selected answer button */
+#answer-options button.selected {
+    background-color: #0d1b2a;
+    color: white;
+}
+
 /* Responsive Design */
 /* Tablets and smaller screens */
 @media (max-width: 768px) {

@@ -140,6 +140,9 @@ while (currentPosition > 0) {
 // List of 10 random questions
 const quizQuestions = questionsCopy.slice(0, 10);
 
+let score = 0;
+let selectedAnswer = null;
+
 // Declaring elements
 const startButton = document.getElementById("start-btn");
 
@@ -158,9 +161,20 @@ startButton.addEventListener("click", () => {
 
     questionText.textContent = quizQuestions[0].question;
 
-    quizQuestions[0].answers.forEach(answer => {
+    quizQuestions[0].answers.forEach((answer, index) => {
         const answerButton = document.createElement("button");
         answerButton.textContent = answer;
         answerOptions.appendChild(answerButton);
+
+        answerButton.addEventListener("click", () => {
+            const selected = answerOptions.querySelector(".selected");
+
+            if (selected) {
+                selected.classList.remove("selected");
+            }
+
+            answerButton.classList.add("selected");
+            selectedAnswer = index;
+        });
     });
 });
