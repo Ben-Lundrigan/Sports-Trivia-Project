@@ -121,8 +121,34 @@ const questions = [
     }
 ];
 
+function displayQuestion () {
+    const currentQuestion = quizQuestions[currentQuestionIndex];
+
+    questionNumber.textContent = `Question ${currentQuestionIndex + 1} of ${quizQuestions.length}`;
+    questionText.textContent = currentQuestion.question;
+
+    answerOptions.replaceChildren();
+
+    currentQuestion.answers.forEach((answer, index) => {
+        const answerButton = document.createElement("button");
+        answerButton.textContent = answer;
+        answerOptions.appendChild(answerButton);
+
+        answerButton.addEventListener("click", () => {
+            const selected = answerOptions.querySelector(".selected");
+
+            if (selected) {
+                selected.classList.remove("selected");
+            }
+
+            answerButton.classList.add("selected");
+            selectedAnswer = index;
+        });
+    });
+};
+
 // Randomly picking 10 out of 15 questions
-let questionsCopy = [...questions];
+const questionsCopy = [...questions];
 let currentPosition = questionsCopy.length - 1;
 
 while (currentPosition > 0) {
@@ -142,16 +168,22 @@ const quizQuestions = questionsCopy.slice(0, 10);
 
 let score = 0;
 let selectedAnswer = null;
+let currentQuestionIndex = 0;
 
 // Declaring elements
 const startButton = document.getElementById("start-btn");
+const nextButton = document.getElementById("next-btn");
 
 const startScreen = document.getElementById("start-screen");
 const quizScreen = document.getElementById("quiz-screen");
 const addQuestionScreen = document.getElementById("add-question-screen");
+const resultsScreen = document.getElementById("results-screen");
+
+const finalScore = document.getElementById("final-score");
 
 const questionText = document.getElementById("question-text");
 const answerOptions = document.getElementById("answer-options");
+const questionNumber = document.getElementById("question-number");
 
 // Start button click listener
 startButton.addEventListener("click", () => {
@@ -159,22 +191,28 @@ startButton.addEventListener("click", () => {
     quizScreen.hidden = false;
     addQuestionScreen.hidden = true;
 
-    questionText.textContent = quizQuestions[0].question;
+    displayQuestion();
+});
 
-    quizQuestions[0].answers.forEach((answer, index) => {
-        const answerButton = document.createElement("button");
-        answerButton.textContent = answer;
-        answerOptions.appendChild(answerButton);
+nextButton.addEventListener("click", () => {
+    if (selectedAnswer === null) {
+        return;
+    }
 
-        answerButton.addEventListener("click", () => {
-            const selected = answerOptions.querySelector(".selected");
+    if (selectedAnswer === quizQuestions[currentQuestionIndex].correct) {
+        score += 1;
+    }
 
-            if (selected) {
-                selected.classList.remove("selected");
-            }
+    currentQuestionIndex += 1;
+    selectedAnswer = null;
 
-            answerButton.classList.add("selected");
-            selectedAnswer = index;
-        });
-    });
+    if (currentQuestionIndex < quizQuestions.length) {
+        displayQuestion();
+    }
+
+    else {
+        quizScreen.hidden = true;
+        resultsScreen.hidden = false;
+        finalScore.textContent = `You answered ${score} / ${quizQuestions.length} questions correctly!`;
+    }
 });
