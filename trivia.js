@@ -22,7 +22,6 @@ const questionText = document.getElementById("question-text");
 const questionNumber = document.getElementById("question-number");
 const answerOptions = document.getElementById("answer-options");
 
-// Functions
 function selectRandomQuestions () {
     const questionsCopy = [...questions];
     let currentPosition = questionsCopy.length - 1;
@@ -39,22 +38,7 @@ function selectRandomQuestions () {
         currentPosition -= 1;
     }
     return questionsCopy.slice(0, 10);
-};
-
-function startGame () {
-    score = 0;
-    selectedAnswer = null;
-    currentQuestionIndex = 0;
-
-    quizQuestions = selectRandomQuestions();
-
-    startScreen.hidden = true;
-    addQuestionScreen.hidden = true;
-    resultsScreen.hidden = true;
-    quizScreen.hidden = false;
-
-    displayQuestion();
-};
+}
 
 function displayQuestion () {
     const currentQuestion = quizQuestions[currentQuestionIndex];
@@ -80,16 +64,30 @@ function displayQuestion () {
             selectedAnswer = index;
         });
     });
-};
+}
 
-// Start Button
-startButton.addEventListener("click", startGame);
+function displayResults () {
+    quizScreen.hidden = true;
+    resultsScreen.hidden = false;
+    finalScore.textContent = `You answered ${score} / ${quizQuestions.length} questions correctly!`;
+}
 
-// Play Again Button
-playAgainButton.addEventListener("click", startGame);
+function startGame () {
+    score = 0;
+    selectedAnswer = null;
+    currentQuestionIndex = 0;
 
-// Next Button
-nextButton.addEventListener("click", () => {
+    quizQuestions = selectRandomQuestions();
+
+    startScreen.hidden = true;
+    addQuestionScreen.hidden = true;
+    resultsScreen.hidden = true;
+    quizScreen.hidden = false;
+
+    displayQuestion();
+}
+
+function nextQuestion () {
     if (selectedAnswer === null) {
         return;
     }
@@ -104,8 +102,15 @@ nextButton.addEventListener("click", () => {
     if (currentQuestionIndex < quizQuestions.length) {
         displayQuestion();
     } else {
-        quizScreen.hidden = true;
-        resultsScreen.hidden = false;
-        finalScore.textContent = `You answered ${score} / ${quizQuestions.length} questions correctly!`;
+        displayResults();
     }
-});
+}
+
+// Start Button
+startButton.addEventListener("click", startGame);
+
+// Play Again Button
+playAgainButton.addEventListener("click", startGame);
+
+// Next Button
+nextButton.addEventListener("click", nextQuestion);
