@@ -22,8 +22,14 @@ const questionText = document.getElementById("question-text");
 const questionNumber = document.getElementById("question-number");
 const answerOptions = document.getElementById("answer-options");
 
+const addQuestionForm = document.getElementById("add-question-form");
+const formMessage = document.getElementById("form-message");
+
 function selectRandomQuestions () {
-    const questionsCopy = [...questions];
+    const userAddedQuestions = JSON.parse(localStorage.getItem("userAddedQuestions")) || [];
+
+    const questionsCopy = [...questions, ...userAddedQuestions];
+
     let currentPosition = questionsCopy.length - 1;
 
     while (currentPosition > 0) {
@@ -106,6 +112,125 @@ function nextQuestion () {
     }
 }
 
+function addQuestion (event) {
+    event.preventDefault();
+
+    const newQuestion = document.getElementById("new-question").value.trim();
+    const answer1 = document.getElementById("answer-1").value.trim();
+    const answer2 = document.getElementById("answer-2").value.trim();
+    const answer3 = document.getElementById("answer-3").value.trim();
+    const answer4 = document.getElementById("answer-4").value.trim();
+
+    const correctAnswerValue = document.getElementById("correct-answer").value;
+    const correctAnswer = Number(correctAnswerValue);
+
+    const isValid = validateQuestion(newQuestion, answer1, answer2, answer3, answer4, correctAnswerValue, correctAnswer);
+
+    if (!isValid) {
+        return;
+    }
+
+    const addedQuestion = {
+        question : newQuestion,
+        answers : [answer1, answer2, answer3, answer4],
+        correct : correctAnswer
+    };
+
+    saveQuestion(addedQuestion);
+
+    formMessage.className = "success";
+    formMessage.textContent = "Your question has been added successfully!";
+    addQuestionForm.reset();
+
+    addQuestionForm.querySelectorAll(".field-error").forEach((error) => {
+        error.textContent = "";
+    });
+
+    addQuestionForm.querySelectorAll(".input-error").forEach((input) => {
+        input.classList.remove("input-error");
+    });
+}
+
+function validateQuestion (newQuestion, answer1, answer2, answer3, answer4, correctAnswerValue, correctAnswer) {
+    let isValid = true;
+
+    // Error Elements
+    const questionError = document.getElementById("question-error");
+    const answer1Error = document.getElementById("answer-1-error");
+    const answer2Error = document.getElementById("answer-2-error");
+    const answer3Error = document.getElementById("answer-3-error");
+    const answer4Error = document.getElementById("answer-4-error");
+    const correctAnswerError = document.getElementById("correct-answer-error");
+
+    questionError.textContent = "";
+    if (!newQuestion) {
+        questionError.textContent = "Please enter a question.";
+        document.getElementById("new-question").classList.add("input-error");
+        isValid = false;
+    } else {
+        document.getElementById("new-question").classList.remove("input-error");
+    }
+
+    answer1Error.textContent = "";
+    if (!answer1) {
+        answer1Error.textContent = "Please enter a value for Answer 1.";
+        document.getElementById("answer-1").classList.add("input-error");
+        isValid = false;
+    } else {
+        document.getElementById("answer-1").classList.remove("input-error");
+    }
+
+    answer2Error.textContent = "";
+    if (!answer2) {
+        answer2Error.textContent = "Please enter a value for Answer 2.";
+        document.getElementById("answer-2").classList.add("input-error");
+        isValid = false;
+    } else {
+        document.getElementById("answer-2").classList.remove("input-error");
+    }
+
+    answer3Error.textContent = "";
+    if (!answer3) {
+        answer3Error.textContent = "Please enter a value for Answer 3.";
+        document.getElementById("answer-3").classList.add("input-error");
+        isValid = false;
+    } else {
+        document.getElementById("answer-3").classList.remove("input-error");
+    }
+
+    answer4Error.textContent = "";
+    if (!answer4) {
+        answer4Error.textContent = "Please enter a value for Answer 4.";
+        document.getElementById("answer-4").classList.add("input-error");
+        isValid = false;
+    } else {
+        document.getElementById("answer-4").classList.remove("input-error");
+    }
+
+    correctAnswerError.textContent = "";
+    if (correctAnswerValue === "") {
+        correctAnswerError.textContent = "Please pick the correct answer to your question.";
+        document.getElementById("correct-answer").classList.add("input-error");
+        isValid = false;
+    } else {
+        document.getElementById("correct-answer").classList.remove("input-error");
+    }
+
+    if (!isValid) {
+        formMessage.textContent = "Please correct the highlighted fields.";
+        formMessage.className = "error";
+    }
+    return isValid;
+}
+
+function saveQuestion (addedQuestion) {
+    const userAddedQuestions = JSON.parse(localStorage.getItem("userAddedQuestions")) || [];
+
+    userAddedQuestions.push(addedQuestion);
+
+    localStorage.setItem("userAddedQuestions", JSON.stringify(userAddedQuestions));
+}
+
 // Start Button
 startButton.addEventListener("click", startGame);
 
@@ -114,3 +239,6 @@ playAgainButton.addEventListener("click", startGame);
 
 // Next Button
 nextButton.addEventListener("click", nextQuestion);
+
+// Add Question Form
+addQuestionForm.addEventListener("submit", addQuestion);

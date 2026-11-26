@@ -79,6 +79,43 @@ input:focus, select:focus {
     margin-top: 10px;
 }
 
+/* Error messages below form fields */
+.field-error {
+    display: block;
+    color: #dc2626;
+    font-size: 0.85rem;
+}
+
+/* Empty error messages below form fields */
+.field-error:empty {
+    display: none;
+}
+
+/* Red border for invalid fields */
+.input-error {
+    border: 2px solid #dc2626;
+}
+
+input.input-error,
+select.input-error {
+    border-color: #dc2626;
+}
+
+input.input-error:focus,
+select.input-error:focus {
+    outline-color: #dc2626;
+    border-color: #dc2626;
+}
+
+/* Overall form feedback */
+#form-message.success {
+    color: #15803d;
+}
+
+#form-message.error {
+    color: #dc2626;
+}
+
 /* Answer options */
 #answer-options {
     display: grid;
@@ -92,6 +129,8 @@ input:focus, select:focus {
 #answer-options button {
     width: 100%;
     padding: 15px;
+    white-space: normal;
+    overflow-wrap: anywhere;
 }
 
 /* Selected answer button */
@@ -115,6 +154,9 @@ input:focus, select:focus {
     }
     h1 {
         font-size: 28px;
+    }
+    #answer-options {
+        grid-template-columns: 1fr;
     }
 }
 
@@ -144,10 +186,6 @@ input:focus, select:focus {
         padding: 15px;
         font-size: 14px;
     }
-}
-
-/* Mobile answer layout */
-@media (max-width: 480px) {
     #answer-options {
         grid-template-columns: 1fr;
     }
