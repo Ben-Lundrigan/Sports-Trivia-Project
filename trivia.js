@@ -9,6 +9,7 @@ let quizQuestions = [];
 // HTML Elements
 const startButton = document.getElementById("start-btn");
 const nextButton = document.getElementById("next-btn");
+const playAgainButton = document.getElementById("play-again-btn");
 
 const startScreen = document.getElementById("start-screen");
 const quizScreen = document.getElementById("quiz-screen");
@@ -18,8 +19,8 @@ const resultsScreen = document.getElementById("results-screen");
 const finalScore = document.getElementById("final-score");
 
 const questionText = document.getElementById("question-text");
-const answerOptions = document.getElementById("answer-options");
 const questionNumber = document.getElementById("question-number");
+const answerOptions = document.getElementById("answer-options");
 
 // Functions
 function selectRandomQuestions () {
@@ -38,7 +39,22 @@ function selectRandomQuestions () {
         currentPosition -= 1;
     }
     return questionsCopy.slice(0, 10);
-}
+};
+
+function startGame () {
+    score = 0;
+    selectedAnswer = null;
+    currentQuestionIndex = 0;
+
+    quizQuestions = selectRandomQuestions();
+
+    startScreen.hidden = true;
+    addQuestionScreen.hidden = true;
+    resultsScreen.hidden = true;
+    quizScreen.hidden = false;
+
+    displayQuestion();
+};
 
 function displayQuestion () {
     const currentQuestion = quizQuestions[currentQuestionIndex];
@@ -66,16 +82,11 @@ function displayQuestion () {
     });
 };
 
-// Event Listeners
 // Start Button
-startButton.addEventListener("click", () => {
-    startScreen.hidden = true;
-    quizScreen.hidden = false;
-    addQuestionScreen.hidden = true;
+startButton.addEventListener("click", startGame);
 
-    quizQuestions = selectRandomQuestions();
-    displayQuestion();
-});
+// Play Again Button
+playAgainButton.addEventListener("click", startGame);
 
 // Next Button
 nextButton.addEventListener("click", () => {
