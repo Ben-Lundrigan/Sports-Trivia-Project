@@ -96,11 +96,6 @@ input:focus, select:focus {
     border: 2px solid #dc2626;
 }
 
-input.input-error,
-select.input-error {
-    border-color: #dc2626;
-}
-
 input.input-error:focus,
 select.input-error:focus {
     outline-color: #dc2626;
@@ -114,6 +109,31 @@ select.input-error:focus {
 
 #form-message.error {
     color: #dc2626;
+}
+
+/* Question category */
+#question-category {
+    color: #2e507b;
+    font-weight: bold;
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+/* Question image */
+#question-image {
+    display: block;
+    width: 100%;
+    max-width: 450px;
+    height: 220px;
+    object-fit: contain;
+    border-radius: 8px;
+    margin: 15px auto;
+}
+
+/* Question text */
+#question-text {
+    font-size: 20px;
+    font-weight: bold;
 }
 
 /* Answer options */

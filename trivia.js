@@ -20,6 +20,8 @@ const finalScore = document.getElementById("final-score");
 
 const questionText = document.getElementById("question-text");
 const questionNumber = document.getElementById("question-number");
+const questionCategory = document.getElementById("question-category");
+const questionImage = document.getElementById("question-image");
 const answerOptions = document.getElementById("answer-options");
 
 const addQuestionForm = document.getElementById("add-question-form");
@@ -48,9 +50,35 @@ function selectRandomQuestions () {
 
 function displayQuestion () {
     const currentQuestion = quizQuestions[currentQuestionIndex];
+    let imagePath = "images/sports.webp";
+
+    if (currentQuestion.category === "Basketball") {
+        imagePath = "images/basketball.jpg";
+    }
+    else if (currentQuestion.category === "Baseball") {
+        imagePath = "images/baseball.jpg";
+    }
+    else if (currentQuestion.category === "Football") {
+        imagePath = "images/football.webp";
+    }
+    else if (currentQuestion.category === "Hockey") {
+        imagePath = "images/hockey.jpg";
+    }
+    else if (currentQuestion.category === "Running") {
+        imagePath = "images/running.jpg";
+    }
+    else if (currentQuestion.category === "Golf") {
+        imagePath = "images/golf.jpg";
+    }
+    else if (currentQuestion.category === "Soccer") {
+        imagePath = "images/soccer.jpg";
+    }
 
     questionNumber.textContent = `Question ${currentQuestionIndex + 1} of ${quizQuestions.length}`;
     questionText.textContent = currentQuestion.question;
+    questionCategory.textContent = currentQuestion.category || "General Sports";
+    questionImage.src = imagePath;
+    questionImage.alt = `${questionCategory.textContent} image`;
 
     answerOptions.replaceChildren();
 
