@@ -1,6 +1,37 @@
+/* General page styling */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #101827;
+    color: white;
+}
+
+/* Website header */
+header {
+    background-color: #0b1220;
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+/* Main content container */
+main {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+/* Website footer */
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #94a3b8;
+}
+
 /* Main content sections */
 main section {
-    background-color: white;
+    background-color: #1e293b;
+    color: white;
     padding: 30px;
     margin-bottom: 25px;
     border-radius: 10px;
@@ -9,7 +40,7 @@ main section {
 
 /* Section headings */
 main h2 {
-    color: #182c4a;
+    color: white;
     margin-top: 0;
 }
 
@@ -35,7 +66,7 @@ main h2 {
 
 /* Buttons */
 button {
-    background-color: #182c4a;
+    background-color: #2563eb;
     color: white;
     border: none;
     padding: 12px 20px;
@@ -45,7 +76,7 @@ button {
 }
 
 button:hover {
-    background-color: #2e507b;
+    background-color: #1d4ed8;
 }
 
 /* Question form */
@@ -62,16 +93,18 @@ label {
 
 /* Form inputs */
 input, select {
+    background-color: #0f172a;
+    color: white;
     padding: 10px;
-    border: 1px solid #ccc;
+    border: 1px solid #475569;
     border-radius: 6px;
     font-size: 16px;
 }
 
 /* Input focus */
 input:focus, select:focus {
-    outline: 2px solid #2e507b;
-    border-color: #2e507b;
+    outline: 2px solid #3b82f6;
+    border-color: #3b82f6;
 }
 
 /* Form submit button */
@@ -113,7 +146,7 @@ select.input-error:focus {
 
 /* Question category */
 #question-category {
-    color: #2e507b;
+    color: #93c5fd;
     font-weight: bold;
     font-size: 18px;
     margin-bottom: 15px;
@@ -147,15 +180,21 @@ select.input-error:focus {
 
 /* Answer buttons */
 #answer-options button {
+    background-color: #334155;
+    color: white;
     width: 100%;
     padding: 15px;
     white-space: normal;
     overflow-wrap: anywhere;
 }
 
+#answer-options button:hover {
+    background-color: #475569;
+}
+
 /* Selected answer button */
 #answer-options button.selected {
-    background-color: #0d1b2a;
+    background-color: #1d4ed8;
     color: white;
 }
 
@@ -205,8 +244,5 @@ select.input-error:focus {
     footer {
         padding: 15px;
         font-size: 14px;
-    }
-    #answer-options {
-        grid-template-columns: 1fr;
     }
 }
